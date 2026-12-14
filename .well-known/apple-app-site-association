@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "FBZV2VCH3V.com.hitreklabs.hi-trek",
+        "paths": ["/route/*"],
+        "appIDs": ["FBZV2VCH3V.com.hitreklabs.hi-trek"],
+        "components": [{ "/": "/route/*" }]
+      }
+    ]
+  }
+}

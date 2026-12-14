@@ -6,33 +6,52 @@
     <title>HiTrek</title>
     <meta
       name="description"
-      content="HiTrek — offline-first hiking guide. Privacy policy for the App Store."
+      content="HiTrek — offline-first hiking guide. Maps, routes, and on-trail guidance."
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./">HiTrek</a>
-      <nav>
-        <a href="privacy/">Privacy</a>
-      </nav>
+      <a class="brand" href="/">HiTrek</a>
     </header>
 
     <main class="hero">
-      <p class="eyebrow">Peter Szakal</p>
+      <p class="eyebrow">Hiking companion</p>
       <h1>HiTrek</h1>
       <p class="lede">
         Offline-first hiking guide. Maps, routes, and on-trail guidance —
         built for real mountains, not dashboards.
       </p>
       <p class="cta-row">
-        <a class="btn" href="privacy/">Privacy Policy</a>
+        <a
+          class="app-store-badge"
+          href="https://apps.apple.com/us/app/hi-trek/id6819279810"
+        >
+          <img
+            src="/badges/download-on-the-app-store.svg"
+            alt="Download on the App Store"
+            width="120"
+            height="40"
+          />
+        </a>
+      </p>
+      <p class="fine" style="margin-top: 1.25rem">
+        Part of
+        <a href="https://unexpectedtoken.org">unexpectedtoken</a>.
       </p>
     </main>
 
-    <footer class="site-footer">
-      <span>© <span id="year"></span> Peter Szakal</span>
-      <a href="privacy/">Privacy Policy</a>
+    <footer class="site-footer site-footer--stacked">
+      <div class="footer-meta">
+        <span>© <span id="year"></span> Peter Szakal</span>
+        <a href="/privacy">Privacy Policy</a>
+      </div>
+      <p class="legal-credit">
+        Apple, the Apple logo, and App Store are trademarks of Apple Inc.,
+        registered in the U.S. and other countries.
+      </p>
     </footer>
     <script>
       document.getElementById("year").textContent = String(new Date().getFullYear());

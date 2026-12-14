@@ -1,35 +1,37 @@
-# HiTrek public site (GitHub Pages)
+# HiTrek public site (Cloudflare Pages)
 
-Small **public** static site for App Store privacy URL and a tiny landing page.
+Public static site for the HiTrek landing page and App Store privacy URL.
 The HiTrek app repo stays private — this repo only contains HTML/CSS.
 
-## App Store URL
+## Production URLs
+
+| Path | Purpose |
+| --- | --- |
+| `https://hi-trek.unexpectedtoken.org/` | App landing |
+| `https://hi-trek.unexpectedtoken.org/privacy` | Privacy policy (App Store) |
+
+Studio hub: [unexpectedtoken.org](https://unexpectedtoken.org).
+
+## App Store Connect
+
+**Privacy Policy URL** (set this after the custom domain is live):
 
 ```
-https://pszakal.github.io/hitrek-site/privacy/
+https://hi-trek.unexpectedtoken.org/privacy
 ```
 
-Use relative asset links (not `/styles.css`) so GitHub project Pages under `/hitrek-site/` works.
-
-
-## Deploy (GitHub Pages)
-
-```bash
-cd hitrek-site
-git init
-git add .
-git commit -m "Add HiTrek privacy policy site for App Store"
-gh auth refresh -h github.com   # if gh token is expired
-gh repo create hitrek-site --public --source=. --remote=origin --push
-```
-
-Then on GitHub: **Settings → Pages → Build from branch `main` / root**.
-
-Free Pages requires a **public** repo. That is expected for a privacy policy; it does not expose the HiTrek app source.
+Then disable GitHub Pages on this repo (Settings → Pages → None). Keep the repo public for Cloudflare deploys.
 
 ## Local preview
 
 ```bash
-npx --yes serve .
-# open http://localhost:3000/privacy/
+npm start
+# → http://localhost:8788/  (and /privacy, /route/:uuid)
+# Share API needs Upstash in .dev.vars (same names as Pages secrets):
+#   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN / SITE_URL=http://localhost:8788
+# Don’t deploy while `npm start` is running (it temporarily swaps wrangler.toml).
 ```
+
+## Deploy
+
+See [DEPLOY.md](DEPLOY.md).

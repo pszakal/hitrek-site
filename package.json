@@ -1,0 +1,14 @@
+{
+  "name": "hitrek-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "./dev-pages.sh",
+    "start": "npm run dev",
+    "deploy": "./deploy-pages.sh",
+    "selfcheck": "node functions/_shared/selfcheck.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2"
+  }
+}
