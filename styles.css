@@ -108,16 +108,10 @@ a:hover {
 }
 
 .panorama-stack {
-  --art: url("/alpine-morning.webp");
-  --vhs-dur: 10.3s;
-  --vhs-delay: -5.7s;
-  --split-dur: 15.7s;
-  --split-delay: -3.9s;
   position: absolute;
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  isolation: isolate;
 }
 
 .panorama {
@@ -127,49 +121,6 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: 66% 40%;
-  image-rendering: pixelated;
-  transform-origin: center center;
-}
-
-.panorama-stack .rgb {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-.panorama-stack .rgb::before,
-.panorama-stack .rgb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--art) center / cover no-repeat;
-  background-position: 66% 40%;
-  image-rendering: pixelated;
-  mix-blend-mode: plus-lighter;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.panorama-stack .rgb::before {
-  filter: sepia(.55) saturate(4) hue-rotate(-35deg) brightness(1.01);
-}
-.panorama-stack .rgb::after {
-  filter: sepia(.5) saturate(3.6) hue-rotate(155deg) brightness(1.01);
-}
-
-/* Old-TV vignette on the art stack */
-.panorama-stack::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 78% 74% at 50% 46%,
-      rgb(0 0 0 / 0) 48%,
-      rgb(0 0 0 / .26) 78%,
-      rgb(0 0 0 / .5) 100%
-    );
 }
 
 .landscape::before {
@@ -182,42 +133,6 @@ a:hover {
   background:
     linear-gradient(0deg, var(--bg), transparent 11%),
     linear-gradient(90deg, #07100ee6, #07100ebf 39%, transparent 67%);
-}
-
-/* VHS scanlines + traveling CRT beam over the art, under the copy */
-.landscape::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgb(255 255 255 / 0) 42%,
-      rgb(255 255 255 / .14) 49%,
-      rgb(255 255 255 / .26) 50%,
-      rgb(255 255 255 / .14) 51%,
-      rgb(255 255 255 / 0) 58%,
-      transparent 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 0) 0 2px,
-      rgb(0 0 0 / .38) 2px 3px,
-      rgb(255 255 255 / .04) 3px 4px
-    ),
-    linear-gradient(
-      105deg,
-      rgb(255 0 70 / .08),
-      transparent 42%,
-      rgb(0 255 245 / .07)
-    );
-  background-size: 100% 180%, 100% 4px, 100% 100%;
-  background-repeat: no-repeat, repeat, no-repeat;
-  mix-blend-mode: overlay;
-  opacity: .8;
 }
 
 .landscape > :is(header, main), .landscape + footer {
@@ -247,63 +162,13 @@ a:hover {
 @media (prefers-reduced-motion: no-preference) {
   .app-store-badge { transition: transform .2s ease; }
   .app-store-badge:hover { transform: translateY(-3px); }
-  .landscape::after {
-    animation: vhs-scan 7.1s linear infinite;
-    animation-delay: -1.8s;
-  }
-  .panorama-stack .panorama {
-    animation: split-base var(--split-dur) steps(1, end) infinite;
-    animation-delay: var(--split-delay);
-  }
-  .panorama-stack .rgb::before {
-    animation: split-r var(--split-dur) steps(1, end) infinite;
-    animation-delay: var(--split-delay);
-  }
-  .panorama-stack .rgb::after {
-    animation: split-b var(--split-dur) steps(1, end) infinite;
-    animation-delay: var(--split-delay);
-  }
-}
-
-@keyframes vhs-scan {
-  from { background-position: 0 -30%, 0 0, 0 0; }
-  to { background-position: 0 130%, 0 12px, 0 0; }
-}
-
-@keyframes split-base {
-  0%, 28%, 34%, 61%, 65%, 84%, 90%, 100% { filter: none; transform: scale(1); }
-  29%, 33% { filter: brightness(1.02); transform: scale(1.04); }
-  62%, 64% { filter: brightness(1.02); transform: scale(1.04); }
-  85%, 89% { filter: brightness(1.02); transform: scale(1.04); }
-}
-@keyframes split-r {
-  0%, 28%, 34%, 61%, 65%, 84%, 90%, 100% { opacity: 0; transform: scale(1) translate(0, 0); }
-  29% { opacity: 0.5; transform: scale(1.04) translate(-6px, 1px); }
-  31% { opacity: 0.62; transform: scale(1.04) translate(-9px, -1px); }
-  33% { opacity: 0.32; transform: scale(1.04) translate(4px, 0); }
-  62% { opacity: 0.55; transform: scale(1.04) translate(5px, -1px); }
-  64% { opacity: 0.36; transform: scale(1.04) translate(-3px, 1px); }
-  85% { opacity: 0.48; transform: scale(1.04) translate(-7px, 0); }
-  87% { opacity: 0.58; transform: scale(1.04) translate(6px, 1px); }
-  89% { opacity: 0.26; transform: scale(1.04) translate(-2px, -1px); }
-}
-@keyframes split-b {
-  0%, 28%, 34%, 61%, 65%, 84%, 90%, 100% { opacity: 0; transform: scale(1) translate(0, 0); }
-  29% { opacity: 0.5; transform: scale(1.04) translate(7px, -1px); }
-  31% { opacity: 0.62; transform: scale(1.04) translate(10px, 1px); }
-  33% { opacity: 0.32; transform: scale(1.04) translate(-4px, 0); }
-  62% { opacity: 0.55; transform: scale(1.04) translate(-5px, 1px); }
-  64% { opacity: 0.36; transform: scale(1.04) translate(3px, -1px); }
-  85% { opacity: 0.48; transform: scale(1.04) translate(7px, 0); }
-  87% { opacity: 0.58; transform: scale(1.04) translate(-6px, -1px); }
-  89% { opacity: 0.26; transform: scale(1.04) translate(2px, 1px); }
 }
 
 @media (max-width: 800px) {
   .landscape { min-height: 0; }
   .landscape .site-header { position: absolute; left: 6%; }
   .panorama-stack, .landscape::before { height: min(98vw, 32rem); }
-  .panorama, .panorama-stack .rgb::before, .panorama-stack .rgb::after { object-position: 87% center; background-position: 87% center; }
+  .panorama { object-position: 87% center; }
   .landscape::before {
     background:
       linear-gradient(0deg, var(--bg) 3%, transparent 13%),
