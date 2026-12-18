@@ -48,7 +48,7 @@ a:hover {
   gap: 1rem;
   max-width: 52rem;
   margin: 0 auto;
-  padding: 1.25rem 1.25rem;
+  padding: 1.25rem 1.5rem;
 }
 
 .brand {
@@ -145,6 +145,13 @@ a:hover {
 .landscape + footer .footer-meta { flex-wrap: wrap; }
 .landscape .brand { display: flex; align-items: center; gap: .7rem; font-size: 1.55rem; }
 .brand img { border-radius: 23%; }
+
+/* Standalone heroes (expired share, etc.) — landscape overrides padding-inline. */
+.hero {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
 
 .landscape .hero {
   margin-block: auto;

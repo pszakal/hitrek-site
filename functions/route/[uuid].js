@@ -124,7 +124,7 @@ function pageHtml(route, uuid, origin) {
     .share-card {
       max-width: 28rem;
       margin: 2rem auto;
-      padding: 0 1.25rem 2rem;
+      padding: 0 1.5rem 2rem;
     }
     .share-panel {
       background: #f4f6f5;
